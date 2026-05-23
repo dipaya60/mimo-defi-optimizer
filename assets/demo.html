@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0d1117; color: #c9d1d9; font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace; padding: 30px; width: 1200px; }
+.header { background: linear-gradient(135deg, #0f1923, #1a2535); border: 1px solid #30363d; border-radius: 12px; padding: 20px 30px; margin-bottom: 20px; text-align: center; }
+.header h1 { color: #58a6ff; font-size: 22px; }
+.header p { color: #8b949e; font-size: 13px; margin-top: 5px; }
+.section { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+.section-title { color: #f0883e; font-size: 15px; font-weight: bold; margin-bottom: 12px; border-bottom: 1px solid #21262d; padding-bottom: 8px; }
+.proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.proto { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #0d1117; border-radius: 6px; border: 1px solid #21262d; }
+.proto .icon { font-size: 16px; }
+.proto .name { color: #e6edf3; font-weight: 600; font-size: 12px; min-width: 130px; }
+.proto .meta { color: #8b949e; font-size: 10px; flex: 1; }
+.proto .tvl { color: #3fb950; font-size: 11px; font-weight: bold; }
+.strategy-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.strategy-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.strategy-header .name { color: #58a6ff; font-size: 16px; font-weight: bold; }
+.strategy-header .apy { color: #3fb950; font-size: 22px; font-weight: bold; }
+.strategy-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.stat { text-align: center; }
+.stat .label { color: #8b949e; font-size: 10px; text-transform: uppercase; }
+.stat .val { color: #e6edf3; font-size: 16px; font-weight: bold; }
+.positions { margin-top: 10px; }
+.pos-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid #21262d; font-size: 12px; }
+.pos-row.header { color: #8b949e; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+.pos-row .protocol { color: #e6edf3; font-weight: 600; }
+.pos-row .chain { color: #8b949e; }
+.pos-row .token { color: #d2a8ff; }
+.pos-row .apy-val { color: #3fb950; font-weight: bold; }
+.pos-row .risk-val { color: #d29922; }
+.risk-section { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.risk-card { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 14px; }
+.risk-card .title { color: #e6edf3; font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.risk-bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.risk-bar .label { color: #8b949e; font-size: 11px; min-width: 100px; }
+.risk-bar .bar { flex: 1; height: 6px; background: #21262d; border-radius: 3px; overflow: hidden; }
+.risk-bar .bar-fill { height: 100%; border-radius: 3px; }
+.risk-bar .val { color: #e6edf3; font-size: 11px; min-width: 30px; text-align: right; }
+.status-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.status-item { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.dot-green { width: 8px; height: 8px; border-radius: 50%; background: #3fb950; }
+.dot-yellow { width: 8px; height: 8px; border-radius: 50%; background: #d29922; }
+.footer { text-align: center; padding: 15px; color: #8b949e; font-size: 12px; }
+.footer a { color: #58a6ff; text-decoration: none; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>⚡ MiMo DeFi Yield Optimizer v2.0 — AI-Powered Yield Farming</h1>
+  <p>Powered by Xiaomi MiMo-V2.5-Pro · 10 DeFi Protocols · 6 Chains · 100T Token Creator Program</p>
+</div>
+
+<div class="section">
+  <div class="section-title">🏦 PROTOCOL REGISTRY — 10 DeFi Protocols</div>
+  <div class="proto-grid">
+    <div class="proto"><span class="icon">🟢</span><span class="name">Aave V3</span><span class="meta">Lending · ETH, ARB, OP, POL, BASE</span><span class="tvl">$12.5B TVL</span></div>
+    <div class="proto"><span class="icon">🟢</span><span class="name">Lido</span><span class="meta">Staking · Ethereum</span><span class="tvl">$14.8B TVL</span></div>
+    <div class="proto"><span class="icon">🟢</span><span class="name">MakerDAO (DSR)</span><span class="meta">Lending · Ethereum</span><span class="tvl">$8.5B TVL</span></div>
+    <div class="proto"><span class="icon">🟢</span><span class="name">Uniswap V3</span><span class="meta">DEX LP · ETH, ARB, OP, POL, BASE</span><span class="tvl">$5.1B TVL</span></div>
+    <div class="proto"><span class="icon">🟡</span><span class="name">Compound V3</span><span class="meta">Lending · ETH, ARB, POL, BASE</span><span class="tvl">$3.2B TVL</span></div>
+    <div class="proto"><span class="icon">🟡</span><span class="name">Curve Finance</span><span class="meta">DEX LP · ETH, ARB, OP, POL, AVAX</span><span class="tvl">$2.8B TVL</span></div>
+    <div class="proto"><span class="icon">🟡</span><span class="name">Convex Finance</span><span class="meta">Aggregator · Ethereum</span><span class="tvl">$1.9B TVL</span></div>
+    <div class="proto"><span class="icon">🟡</span><span class="name">Balancer V2</span><span class="meta">DEX LP · ETH, ARB, OP, POL, GNO</span><span class="tvl">$1.2B TVL</span></div>
+    <div class="proto"><span class="icon">🟢</span><span class="name">Yearn V3</span><span class="meta">Aggregator · ETH, ARB, OP, POL, BASE</span><span class="tvl">$450M TVL</span></div>
+    <div class="proto"><span class="icon">🟡</span><span class="name">SushiSwap</span><span class="meta">DEX LP · ETH, ARB, OP, POL, BNB</span><span class="tvl">$380M TVL</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">⚡ OPTIMIZED STRATEGY — $10,000 Capital · Medium Risk</div>
+  <div class="strategy-box">
+    <div class="strategy-header">
+      <span class="name">Optimized Medium Yield Strategy</span>
+      <span class="apy">34.47% APY</span>
+    </div>
+    <div class="strategy-stats">
+      <div class="stat"><div class="label">Risk Score</div><div class="val" style="color:#d29922">22/100</div></div>
+      <div class="stat"><div class="label">Monthly Income</div><div class="val" style="color:#3fb950">$287.23</div></div>
+      <div class="stat"><div class="label">Diversification</div><div class="val" style="color:#58a6ff">0.40</div></div>
+      <div class="stat"><div class="label">Chains</div><div class="val" style="color:#d2a8ff">2</div></div>
+    </div>
+    <div class="positions">
+      <div class="pos-row header"><span>Protocol</span><span>Chain</span><span>Token</span><span>APY</span><span>Risk</span></div>
+      <div class="pos-row"><span class="protocol">Uniswap V3</span><span class="chain">Ethereum</span><span class="token">WBTC</span><span class="apy-val">41.44%</span><span class="risk-val">20/100</span></div>
+      <div class="pos-row"><span class="protocol">Balancer V2</span><span class="chain">Arbitrum</span><span class="token">BAL</span><span class="apy-val">40.11%</span><span class="risk-val">22/100</span></div>
+      <div class="pos-row"><span class="protocol">Curve Finance</span><span class="chain">Ethereum</span><span class="token">crvUSD</span><span class="apy-val">38.88%</span><span class="risk-val">22/100</span></div>
+      <div class="pos-row"><span class="protocol">SushiSwap</span><span class="chain">Ethereum</span><span class="token">ETH</span><span class="apy-val">29.34%</span><span class="risk-val">28/100</span></div>
+      <div class="pos-row"><span class="protocol">Yearn V3</span><span class="chain">Ethereum</span><span class="token">ETH</span><span class="apy-val">22.57%</span><span class="risk-val">20/100</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">🛡️ RISK ANALYSIS — 5-Dimension Scoring</div>
+  <div class="risk-section">
+    <div class="risk-card">
+      <div class="title">🟢 Aave V3 (Ethereum) — LOW</div>
+      <div class="risk-bar"><span class="label">Smart Contract</span><div class="bar"><div class="bar-fill" style="width:20%;background:#3fb950"></div></div><span class="val">20</span></div>
+      <div class="risk-bar"><span class="label">Liquidity</span><div class="bar"><div class="bar-fill" style="width:5%;background:#3fb950"></div></div><span class="val">5</span></div>
+      <div class="risk-bar"><span class="label">Oracle</span><div class="bar"><div class="bar-fill" style="width:15%;background:#3fb950"></div></div><span class="val">15</span></div>
+      <div class="risk-bar"><span class="label">Admin Keys</span><div class="bar"><div class="bar-fill" style="width:10%;background:#3fb950"></div></div><span class="val">10</span></div>
+      <div class="risk-bar"><span class="label">Overall</span><div class="bar"><div class="bar-fill" style="width:13%;background:#3fb950"></div></div><span class="val">13</span></div>
+    </div>
+    <div class="risk-card">
+      <div class="title">🟡 SushiSwap (Ethereum) — MEDIUM</div>
+      <div class="risk-bar"><span class="label">Smart Contract</span><div class="bar"><div class="bar-fill" style="width:60%;background:#d29922"></div></div><span class="val">60</span></div>
+      <div class="risk-bar"><span class="label">Liquidity</span><div class="bar"><div class="bar-fill" style="width:26%;background:#3fb950"></div></div><span class="val">26</span></div>
+      <div class="risk-bar"><span class="label">Oracle</span><div class="bar"><div class="bar-fill" style="width:25%;background:#3fb950"></div></div><span class="val">25</span></div>
+      <div class="risk-bar"><span class="label">Admin Keys</span><div class="bar"><div class="bar-fill" style="width:30%;background:#d29922"></div></div><span class="val">30</span></div>
+      <div class="risk-bar"><span class="label">Overall</span><div class="bar"><div class="bar-fill" style="width:38%;background:#d29922"></div></div><span class="val">38</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">⚙️ SYSTEM STATUS</div>
+  <div class="status-bar">
+    <div class="status-item"><span class="dot-green"></span> MiMo-V2.5-Pro: Connected</div>
+    <div class="status-item"><span class="dot-green"></span> Protocol Registry: 10 loaded</div>
+    <div class="status-item"><span class="dot-green"></span> Yield Scanner: 74 opps</div>
+    <div class="status-item"><span class="dot-yellow"></span> APY Data: Demo mode</div>
+  </div>
+</div>
+
+<div class="footer">
+  📦 <a href="https://github.com/dipaya60/mimo-defi-optimizer">github.com/dipaya60/mimo-defi-optimizer</a> · Model: MiMo-V2.5-Pro · Agent: Hermes Agent · 100T Token Creator Program
+</div>
+</body>
+</html>
